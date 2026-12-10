@@ -79,14 +79,14 @@ dias_suc <- ventas |>
   count(sucursal) |>
   mutate(prop = n / sum(n))
 
-cat("\n--- Días por región ---\n")
+cat("\n Días por región \n")
 print(dias_region)
 
-cat("\n--- Días por sucursal ---\n")
+cat("\n Días por sucursal \n")
 print(dias_suc)
 
 # Verificación de las frecuencias
-cat("\n--- Verificación de frecuencias ---\n")
+cat("\n Verificación de frecuencias \n")
 
 cat("Total absoluto por región:", sum(dias_region$n), "\n")
 cat("Total relativo por región:", sum(dias_region$prop), "\n")
@@ -151,6 +151,52 @@ ggsave("figuras/R_barras_dias_sucursal.png",
 #                group_by(sucursal) |> summarise(ventas = sum(ventas))
 #         Calcula también la venta media por día (volumen / días).
 # ---------------------------------------------------------------------------
+
+# Volumen de ventas por región
+volumen_region <- ventas |>
+  group_by(region) |>
+  summarise(ventas = sum(ventas)) |>
+  mutate(prop_volumen = ventas / sum(ventas))
+
+# Volumen de ventas por sucursal
+volumen_suc <- ventas |>
+  group_by(sucursal) |>
+  summarise(ventas = sum(ventas)) |>
+  mutate(prop_volumen = ventas / sum(ventas))
+
+cat("\n Volumen de ventas por región \n")
+print(volumen_region)
+
+cat("\n Volumen de ventas por sucursal \n")
+print(volumen_suc)
+
+# Tabla comparativa de días y volumen por región
+tabla_comparativa <- dias_region |>
+  left_join(volumen_region, by = "region") |>
+  mutate(
+    porcentaje_dias = prop * 100,
+    porcentaje_volumen = prop_volumen * 100,
+    media_dia = ventas / n
+  ) |>
+  select(region, n, porcentaje_dias, ventas,
+         porcentaje_volumen, media_dia)
+
+cat("\n Comparación de días y volumen \n")
+print(as.data.frame(tabla_comparativa))
+
+# Venta media por sucursal
+tabla_volumen_suc <- dias_suc |>
+  left_join(volumen_suc, by = "sucursal") |>
+  mutate(media_dia = ventas / n)
+
+cat("\n Venta media por sucursal \n")
+print(as.data.frame(tabla_volumen_suc))
+
+# Verificación del volumen de ventas
+stopifnot(sum(volumen_region$ventas) == sum(ventas$ventas))
+stopifnot(sum(volumen_suc$ventas) == sum(ventas$ventas))
+
+cat("\nVolumen de ventas verificado correctamente.\n")
 
 # ---------------------------------------------------------------------------
 # TODO 6: barras de volumen
