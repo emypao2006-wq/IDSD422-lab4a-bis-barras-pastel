@@ -106,28 +106,6 @@ def main():
 
     print("Frecuencias verificadas correctamente.")
 
-    fig, ax = plt.subplots(figsize=(6, 3.8))
-    dias_region.plot(kind="bar", color="#EB6ED0", edgecolor="black", ax=ax)
-    ax.set_title("Dias de venta por region")
-    ax.set_xlabel("Región")
-    ax.set_ylabel("Días registrados")   
-    ax.set_ylim(0, 200)
-    ax.tick_params(axis="x", rotation=45)
-
-    #Guardo el grafico
-    fig.tight_layout()
-    fig.savefig("ventas_diarias.png", dpi=150, bbox_inches="tight", facecolor="white")
-
-    #plt.close(fig)  # Cierra la figura para liberar memoria
-
-    #Barras por sucursal, horizontales porque los nombres son largos
-    fig, ax = plt.subplots(figsize=(6, 3.8))
-    dias_suc.plot(kind="barh", color="#205080", edgecolor="white" , ax=ax)
-    ax.set_title("Dias de venta por Sucursal ")
-    ax.set_xlabel("Dias Registrados")
-    ax.set_ylabel("")
-    ax.set_xlim(0,60)
-
     
     # ------------------------------------------------------------------
     # TODO 3: barras de días por región
@@ -137,6 +115,34 @@ def main():
     #         - guardar con guardar(fig, "barras_dias_region")
     # ------------------------------------------------------------------
 
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    dias_region.plot(kind="bar", color="#EB6ED0", edgecolor="black", ax=ax)
+    ax.set_title("Dias de venta por region")
+    ax.set_xlabel("Región")
+    ax.set_ylabel("Días registrados")   
+    ax.set_ylim(0, 200)
+    ax.tick_params(axis="x", rotation=45)
+
+    # Etiquetas con las frecuencias absolutas
+    ax.bar_label(ax.containers[0], padding=3)
+
+    # Guardar el gráfico
+    guardar(fig, "barras_dias_region")
+    
+    #Guardo el grafico
+    fig.tight_layout()
+    fig.savefig("ventas_diarias.png", dpi=150, bbox_inches="tight", facecolor="white")
+    
+    #plt.close(fig)  # Cierra la figura para liberar memoria
+    
+    #Barras por sucursal, horizontales porque los nombres son largos
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    dias_suc.plot(kind="barh", color="#205080", edgecolor="white" , ax=ax)
+    ax.set_title("Dias de venta por Sucursal ")
+    ax.set_xlabel("Dias Registrados")
+    ax.set_ylabel("")
+    ax.set_xlim(0,60)
+    
     # ------------------------------------------------------------------
     # TODO 4: barras de días por sucursal
     #         - horizontales: `plot(kind="barh")`
