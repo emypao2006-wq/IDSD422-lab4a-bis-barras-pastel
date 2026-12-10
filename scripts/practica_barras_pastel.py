@@ -274,10 +274,17 @@ def main():
     # ------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(6,4.5))
     dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
-                         counterclock= False, color= ["#0000FF", "#00F0F0" ], wedgeprops={"edgecolor": "white"}, ax= ax)
+                         counterclock= False, color= ["#0000FF", "#F08400" ], wedgeprops={"edgecolor": "white"}, ax= ax)
     
     ax.set_title("Proporcion de días por region")
     ax.set_ylabel("")
+    ax.set_aspect("equal")
+
+    # Guardo el gráfico
+    fig.tight_layout()
+    fig.savefig("figuras/pastel_dias_region.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+    plt.close(fig)  # Cierra la figura para liberar memoria
     # ------------------------------------------------------------------
     # TODO 8: pastel de sucursal (5 categorías)
     #         - mismo esquema, con la participación por volumen
