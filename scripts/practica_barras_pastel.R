@@ -207,6 +207,47 @@ cat("\nVolumen de ventas verificado correctamente.\n")
 #         - guardar "barras_volumen_region" y "barras_volumen_sucursal".
 # ---------------------------------------------------------------------------
 
+# Barras de volumen por región
+p <- ggplot(volumen_region, aes(x = reorder(region, -ventas),
+                               y = ventas, fill = region)) +
+  geom_col(color = "white") +
+  labs(title = "Volumen de ventas por región",
+       x = "Región",
+       y = "Ventas (USD)") +
+  scale_y_continuous(limits = c(0, 300000),
+                     labels = label_comma(),
+                     expand = c(0, 0)) +
+  scale_fill_manual(values = c(Sierra = "#2A9D8F",
+                               Costa = "#E76F51")) +
+  geom_text(aes(label = comma(ventas)), vjust = -0.5) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+# Guardo el gráfico
+ggsave("figuras/R_barras_volumen_region.png",
+       plot = p, width = 6, height = 3.8,
+       dpi = 150, bg = "white")
+
+
+# Barras de volumen por sucursal
+p <- ggplot(volumen_suc, aes(x = ventas,
+                            y = reorder(sucursal, ventas))) +
+  geom_col(fill = "#2A9D8F", color = "white") +
+  labs(title = "Volumen de ventas por sucursal",
+       x = "Ventas (USD)",
+       y = "Sucursal") +
+  scale_x_continuous(
+    limits = c(0, max(volumen_suc$ventas) * 1.25),
+    labels = label_comma(),
+    expand = c(0, 0)) +
+  geom_text(aes(label = comma(ventas)), hjust = -0.2) +
+  theme_minimal()
+
+# Guardo el gráfico
+ggsave("figuras/R_barras_volumen_sucursal.png",
+       plot = p, width = 8, height = 4.5,
+       dpi = 150, bg = "white")
+       
 # ---------------------------------------------------------------------------
 # TODO 7: pastel de región (2 categorías)
 #         - geom_col(width = 1) + coord_polar("y") + theme_void()
