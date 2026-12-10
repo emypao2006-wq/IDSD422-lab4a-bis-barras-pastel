@@ -95,7 +95,7 @@ La Sierra representa el 60 % de los días registrados y la Costa el 40 %. El pas
 
 *Figura 6. Participación de las sucursales en el volumen total de ventas.*
 
-Guayaquil Centro representa el 25,44 % del volumen total, mientras que Guayaquil Norte representa el 22,71 %. La diferencia de 2,73 puntos porcentuales es difícil de distinguir visualmente en el pastel. Al existir cinco categorías, utilizaría barras horizontales ordenadas por magnitud para comparar sus valores con mayor facilidad.
+Guayaquil Centro representa el 25,44 % del volumen total, mientras que Guayaquil Norte representa el 22,71 %. La diferencia de 2,73 puntos porcentuales es difícil de distinguir visualmente en el pastel. Al existir cinco categoría   s, utilizaría barras horizontales ordenadas por magnitud para comparar sus valores con mayor facilidad.
 
 ## 6. Interpretación para gerencia
 
