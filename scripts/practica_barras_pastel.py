@@ -207,12 +207,63 @@ def main():
     #           eje X "Ventas (USD)".
     #         - guardar "barras_volumen_region" y "barras_volumen_sucursal".
     # ------------------------------------------------------------------
-    fig, ax = plt.subplots(figsize=(5,4))
-    dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
-                     counterclock= False, color= ["#0000FF", "#00F0F0" ], ax= ax)
+       # ------------------------------------------------------------------
+    # TODO 6: barras de volumen
+    #         - por región: barras verticales, eje Y "Ventas (USD)",
+    #           escala desde cero y separador de miles.
+    #         - por sucursal: barras horizontales y ordenadas por magnitud,
+    #           eje X "Ventas (USD)".
+    #         - guardar "barras_volumen_region" y "barras_volumen_sucursal".
+    # ------------------------------------------------------------------
 
-    ax.set_title("Proporcion de días por region")
-    ax.set_ylabel("")
+    # Barras de volumen por región
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+
+    volumen_region.sort_values(ascending=False).plot(kind="bar", color=[AZUL, ORO], edgecolor="white",ax=ax)
+
+    ax.set_title("Volumen de ventas por región")
+    ax.set_xlabel("Región")
+    ax.set_ylabel("Ventas (USD)")
+    ax.set_ylim(0, 300000)
+    ax.tick_params(axis="x", rotation=0)
+
+    # Separador de miles
+    ax.yaxis.set_major_formatter(
+        FuncFormatter(lambda x, pos: f"{x:,.0f}")
+    )
+
+    # Etiquetas con el volumen de ventas
+    ax.bar_label(ax.containers[0], fmt="{:,.0f}", padding=3)
+
+    # Guardo el gráfico
+    fig.tight_layout()
+    fig.savefig("figuras/barras_volumen_region.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+    plt.close(fig)
+
+    # Barras de volumen por sucursal
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+
+    volumen_suc.sort_values().plot(kind="barh",color=AZUL,edgecolor="white",ax=ax)
+
+    ax.set_title("Volumen de ventas por sucursal")
+    ax.set_xlabel("Ventas (USD)")
+    ax.set_ylabel("Sucursal")
+    ax.set_xlim(0, volumen_suc.max() * 1.25)
+
+    # Separador de miles
+    ax.xaxis.set_major_formatter(
+        FuncFormatter(lambda x, pos: f"{x:,.0f}")
+    )
+
+    # Etiquetas con el volumen de ventas
+    ax.bar_label(ax.containers[0], fmt="{:,.0f}", padding=3)
+
+    # Guardo el gráfico
+    fig.tight_layout()
+    fig.savefig("figuras/barras_volumen_sucursal.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+    plt.close(fig)
     # ------------------------------------------------------------------
     # ------------------------------------------------------------------
     # TODO 7: pastel de región (2 categorías)
@@ -221,7 +272,12 @@ def main():
     #         - guardar "pastel_dias_region"
     #         - En el informe: ¿aporta algo frente a las barras?
     # ------------------------------------------------------------------
-
+    fig, ax = plt.subplots(figsize=(6,4.5))
+    dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
+                         counterclock= False, color= ["#0000FF", "#00F0F0" ], wedgeprops={"edgecolor": "white"}, ax= ax)
+    
+    ax.set_title("Proporcion de días por region")
+    ax.set_ylabel("")
     # ------------------------------------------------------------------
     # TODO 8: pastel de sucursal (5 categorías)
     #         - mismo esquema, con la participación por volumen
