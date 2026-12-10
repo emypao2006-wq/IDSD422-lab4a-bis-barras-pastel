@@ -317,6 +317,50 @@ def main():
     #         Pista: print(pd.DataFrame({...})) y un print final.
     # ------------------------------------------------------------------
 
+     # Tabla final de frecuencia por región
+    print("\n--- Tabla final de frecuencia por región ---")
+    print(tabla_region.round(2))
+
+    # Tabla final de frecuencia por sucursal
+    print("\n--- Tabla final de frecuencia por sucursal ---")
+    print(tabla_suc.round(2))
+
+    # Tabla comparativa de días y volumen por región
+    print("\n--- Tabla comparativa por región ---")
+    print(tabla_comparativa.round(2).to_string())
+
+    # Tabla de volumen de ventas por sucursal
+    tabla_volumen_suc = pd.DataFrame({
+        "Días": dias_suc,
+        "Ventas (USD)": volumen_suc,
+        "% Volumen": prop_volumen_suc * 100,
+        "Venta media por día": media_suc
+    })
+
+    print("\n--- Tabla de volumen por sucursal ---")
+    print(tabla_volumen_suc.round(2).to_string())
+
+    # Verificación de los seis gráficos generados
+    graficos = [
+        "barras_dias_region.png",
+        "barras_dias_sucursal.png",
+        "barras_volumen_region.png",
+        "barras_volumen_sucursal.png",
+        "pastel_dias_region.png",
+        "pastel_volumen_sucursal.png"
+    ]
+
+    print("\n--- Verificación de gráficos ---")
+
+    for grafico in graficos:
+        if (SALIDA / grafico).is_file():
+            print(grafico, "- Generado correctamente")
+        else:
+            print(grafico, "- No encontrado")
+
+    assert all((SALIDA / grafico).is_file() for grafico in graficos)
+
+    print("\nTotal de gráficos verificados:", len(graficos))
     print(f"Listo: revisa los gráficos en {SALIDA}/")
 
 
