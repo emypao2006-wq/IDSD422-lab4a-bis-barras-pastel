@@ -33,15 +33,15 @@ guardar <- function(p, nombre, width = 7, height = 4) {
 ventas <- read.csv("data/ventas_diarias.csv")
 
 # Visualización de los primeros registros
-cat("\n--- Primeros registros ---\n")
+cat("\n Primeros registros\n")
 print(head(ventas))
 
 # Dimensiones de los datos
-cat("\n--- Dimensiones de los datos ---\n")
+cat("\n Dimensiones de los datos\n")
 print(dim(ventas))
 
 # Estructura y tipos de datos
-cat("\n--- Tipos de datos ---\n")
+cat("\n Tipos de datos\n")
 str(ventas)
 
 # Verificación del número de registros y sucursales
@@ -54,7 +54,7 @@ dias_verificacion <- ventas |>
   group_by(sucursal) |>
   summarise(dias = n_distinct(fecha))
 
-cat("\n\n--- Días por sucursal ---\n")
+cat("\n\n Días por sucursal\n")
 print(dias_verificacion)
 
 # Comprobación de los registros
@@ -69,35 +69,37 @@ cat("\nVerificación de datos correcta.\n")
 #         Verifica que las absolutas suman 280 y las relativas 1.0.
 # ---------------------------------------------------------------------------
 
-#frecuencias
+# Frecuencias absolutas y relativas por región
+dias_region <- ventas |>
+  count(region) |>
+  mutate(prop = n / sum(n))
 
-dias_region <- ventas |> count(region)
-dias_suc <- ventas |> count(sucursal)
+# Frecuencias absolutas y relativas por sucursal
+dias_suc <- ventas |>
+  count(sucursal) |>
+  mutate(prop = n / sum(n))
+
+cat("\n--- Días por región ---\n")
 print(dias_region)
+
+cat("\n--- Días por sucursal ---\n")
 print(dias_suc)
 
-print(dias_region |> mutate(prop=(n/sum(n))))
-print(dias_suc)
+# Verificación de las frecuencias
+cat("\n--- Verificación de frecuencias ---\n")
 
-ggplot(dias_region, aes(x=reorder (region, -n)  , y=n)) +
+cat("Total absoluto por región:", sum(dias_region$n), "\n")
+cat("Total relativo por región:", sum(dias_region$prop), "\n")
 
-     geom_col(fill="#FF0000", color="white") +
-     labs(title="Días de venta por región", x="Región", y="Días registrados")+
-     scale_x_continuous(limits=c(0,200)) 
-     theme_minimal()
+cat("Total absoluto por sucursal:", sum(dias_suc$n), "\n")
+cat("Total relativo por sucursal:", sum(dias_suc$prop), "\n")
 
-ggplot(dias_suc, aes(y=reorder(sucursal, -n), x=n))
-     geom_col(fill="#FF0000", color="white") +
-     labs(title="Días de venta por Sucursal", x="Días registrados", y=" ")+
-     scale_x_continuous(limits=c(0,60)) 
-     theme_minimal()
+stopifnot(sum(dias_region$n) == 280)
+stopifnot(sum(dias_suc$n) == 280)
+stopifnot(abs(sum(dias_region$prop) - 1) < 0.000001)
+stopifnot(abs(sum(dias_suc$prop) - 1) < 0.000001)
 
-    dias_region_pie <- dias_region | > mutate(pop=(n/sum(n)))
-    ggplot(dias_region_pie, ae(x="", y=n, fill=region)) +
-    coord_polar("y", start=0) +
-    label(title = "Proporcion de días por region") +
-    scale_fill_manual(values=c(Costa="#AB9D1F", Sierra="#1CC2D4")) +
-    theme_void
+cat("\nFrecuencias verificadas correctamente.\n")
 
 # ---------------------------------------------------------------------------
 # TODO 3: barras de días por región
