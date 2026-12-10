@@ -278,17 +278,85 @@ p <- ggplot(dias_region_pie, aes(x = "", y = n, fill = region)) +
 ggsave("figuras/R_pastel_dias_region.png",
        plot = p, width = 6, height = 4.5,
        dpi = 150, bg = "white")
-       
+
 # ---------------------------------------------------------------------------
 # TODO 8: pastel de sucursal (5 categorías)
 #         - mismo esquema, con la participación por volumen
 #         - guardar "pastel_volumen_sucursal"
 #         - En el informe: ¿se distingue la porción mayor de la segunda?
 # ---------------------------------------------------------------------------
+# Proporción del volumen de ventas por sucursal
+volumen_suc_pie <- volumen_suc |>
+  mutate(prop = ventas / sum(ventas))
 
+# Pastel del volumen de ventas por sucursal
+p <- ggplot(volumen_suc_pie, aes(x = "", y = ventas, fill = sucursal)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar("y", start = 0) +
+  labs(title = "Participación en el volumen de ventas por sucursal",
+       fill = "Sucursal") +
+  scale_fill_manual(values = c(
+    "Cuenca" = "#264653",
+    "Guayaquil Centro" = "#E76F51",
+    "Guayaquil Norte" = "#E9C46A",
+    "Quito Norte" = "#2A9D8F",
+    "Quito Sur" = "#9B5DE5"
+  )) +
+  geom_text(aes(label = percent(prop, accuracy = 0.1)),
+            position = position_stack(vjust = 0.5),
+            color = "black", size = 4) +
+  theme_void() +
+  theme(plot.title = element_text(hjust = 0.5),
+        legend.position = "right")
+
+# Guardo el gráfico
+ggsave("figuras/R_pastel_volumen_sucursal.png",
+       plot = p, width = 8, height = 5,
+       dpi = 150, bg = "white")
 # ---------------------------------------------------------------------------
 # TODO 9: imprime las tablas de referencia y confirma los 6 gráficos
 #         Pista: print(...) y cat("Listo: revisa los gráficos en figuras/\n")
 # ---------------------------------------------------------------------------
+
+# Tabla final de frecuencia por región
+cat("\n Tabla final de frecuencia por región\n")
+print(dias_region)
+
+# Tabla final de frecuencia por sucursal
+cat("\n Tabla final de frecuencia por sucursal \n")
+print(dias_suc)
+
+# Tabla comparativa de días y volumen por región
+cat("\n Tabla comparativa por región \n")
+print(as.data.frame(tabla_comparativa))
+
+# Tabla de volumen de ventas por sucursal
+cat("\n Tabla de volumen por sucursal \n")
+print(as.data.frame(tabla_volumen_suc))
+
+# Verificación de los seis gráficos generados en R
+graficos <- c(
+  "R_barras_dias_region.png",
+  "R_barras_dias_sucursal.png",
+  "R_barras_volumen_region.png",
+  "R_barras_volumen_sucursal.png",
+  "R_pastel_dias_region.png",
+  "R_pastel_volumen_sucursal.png"
+)
+
+cat("\n Verificación de gráficos \n")
+
+for (grafico in graficos) {
+  if (file.exists(file.path("figuras", grafico))) {
+    cat(grafico, "- Generado correctamente\n")
+  } else {
+    cat(grafico, "- No encontrado\n")
+  }
+}
+
+# Comprobación de la existencia de los seis gráficos
+stopifnot(all(file.exists(file.path("figuras", graficos))))
+
+cat("\nTotal de gráficos verificados:", length(graficos), "\n")
 
 cat("Listo: revisa los gráficos en figuras/\n")
