@@ -1,8 +1,5 @@
 
 # Informe — Barras y pastel: reporte para gerencia (Práctica 4a-bis)
-
-**Para:** Gerencia de RetailAndina S.A.  
-**De:** Equipo de Business Intelligence  
 **Estudiante:** Emily Paola Pacheco Jiménez  
 **Asignatura:** Estadística y Programación para Ciencia de Datos I  
 **Docente:** Christian Suárez  
