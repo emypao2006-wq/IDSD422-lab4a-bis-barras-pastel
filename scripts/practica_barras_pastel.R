@@ -131,7 +131,20 @@ ggsave("figuras/R_barras_dias_region.png",
 #         - scale_x_continuous(limits = c(0, 60))
 #         - guardar "barras_dias_sucursal"
 # ---------------------------------------------------------------------------
+# Barras por sucursal, horizontales porque los nombres son largos
+p <- ggplot(dias_suc, aes(x = n, y = reorder(sucursal, n))) +
+  geom_col(fill = "#2A9D8F", color = "white") +
+  labs(title = "Días de venta por sucursal",
+       x = "Días registrados",
+       y = "Sucursal") +
+  scale_x_continuous(limits = c(0, 65), expand = c(0, 0)) +
+  geom_text(aes(label = n), hjust = -0.3) +
+  theme_minimal()
 
+# Guardo el gráfico
+ggsave("figuras/R_barras_dias_sucursal.png",
+       plot = p, width = 7, height = 4,
+       dpi = 150, bg = "white")
 # ---------------------------------------------------------------------------
 # TODO 5: volumen por región y por sucursal
 #         Pista: group_by(region) |> summarise(ventas = sum(ventas))
