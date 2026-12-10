@@ -108,7 +108,22 @@ cat("\nFrecuencias verificadas correctamente.\n")
 #         - escala desde cero: scale_y_continuous(limits = c(0, 200))
 #         - guardar con guardar(p, "barras_dias_region")
 # ---------------------------------------------------------------------------
+# Barras de días por región
+p <- ggplot(dias_region, aes(x = reorder(region, -n), y = n, fill = region)) +
+  geom_col(color = "white") +
+  labs(title = "Días de venta por región",
+       x = "Región",
+       y = "Días registrados") +
+  scale_y_continuous(limits = c(0, 200), expand = c(0, 0)) +
+  scale_fill_manual(values = c(Sierra = AZUL, Costa = ORO)) +
+  geom_text(aes(label = n), vjust = -0.5) +
+  theme_minimal() +
+  theme(legend.position = "none")
 
+# Guardo el gráfico
+ggsave("figuras/R_barras_dias_region.png",
+       plot = p, width = 6, height = 3.8,
+       dpi = 150, bg = "white")
 # ---------------------------------------------------------------------------
 # TODO 4: barras de días por sucursal
 #         - horizontales: aes(x = n, y = reorder(sucursal, n)) + geom_col()
