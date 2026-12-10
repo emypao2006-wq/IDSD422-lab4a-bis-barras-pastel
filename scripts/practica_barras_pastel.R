@@ -247,7 +247,7 @@ p <- ggplot(volumen_suc, aes(x = ventas,
 ggsave("figuras/R_barras_volumen_sucursal.png",
        plot = p, width = 8, height = 4.5,
        dpi = 150, bg = "white")
-       
+
 # ---------------------------------------------------------------------------
 # TODO 7: pastel de región (2 categorías)
 #         - geom_col(width = 1) + coord_polar("y") + theme_void()
@@ -256,6 +256,29 @@ ggsave("figuras/R_barras_volumen_sucursal.png",
 #         - En el informe: ¿aporta algo frente a las barras?
 # ---------------------------------------------------------------------------
 
+# Proporción de días por región
+dias_region_pie <- dias_region |>
+  mutate(prop = n / sum(n))
+
+# Pastel de días por región
+p <- ggplot(dias_region_pie, aes(x = "", y = n, fill = region)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar("y", start = 0) +
+  labs(title = "Proporción de días por región",
+       fill = "Región") +
+  scale_fill_manual(values = c(Sierra = "#2A9D8F",
+                               Costa = "#E76F51")) +
+  geom_text(aes(label = percent(prop, accuracy = 0.1)),
+            position = position_stack(vjust = 0.5),
+            color = "white", size = 5) +
+  theme_void() +
+  theme(plot.title = element_text(hjust = 0.5))
+
+# Guardo el gráfico
+ggsave("figuras/R_pastel_dias_region.png",
+       plot = p, width = 6, height = 4.5,
+       dpi = 150, bg = "white")
+       
 # ---------------------------------------------------------------------------
 # TODO 8: pastel de sucursal (5 categorías)
 #         - mismo esquema, con la participación por volumen
