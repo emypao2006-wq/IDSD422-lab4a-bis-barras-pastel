@@ -291,7 +291,27 @@ def main():
     #         - guardar "pastel_volumen_sucursal"
     #         - En el informe: ¿se distingue la porción mayor de la segunda?
     # ------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(8, 5))
 
+    volumen_suc.sort_values(ascending=False).plot(
+        kind="pie",
+        autopct="%.1f%%",
+        startangle=90,
+        counterclock=False,
+        color=["#205080", "#8a6d1f", "#FF7700", "#91B5D6", "#C45AB2"],
+        wedgeprops={"edgecolor": "white"},
+        ax=ax
+    )
+
+    ax.set_title("Participación en el volumen de ventas por sucursal")
+    ax.set_ylabel("")
+    ax.set_aspect("equal")
+
+    # Guardo el gráfico
+    fig.tight_layout()
+    fig.savefig("figuras/pastel_volumen_sucursal.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+    plt.close(fig)  # Cierra la figura para liberar memoria
     # ------------------------------------------------------------------
     # TODO 9: imprime las tablas de referencia y confirma los 6 gráficos
     #         Pista: print(pd.DataFrame({...})) y un print final.
