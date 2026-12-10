@@ -9,6 +9,7 @@ __pycache__/
 # R
 .Rhistory
 .RData
+Rplots.pdf
 
 # Salidas generadas por los scripts
 figuras/
