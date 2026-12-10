@@ -129,20 +129,6 @@ def main():
     # Guardar el gráfico
     guardar(fig, "barras_dias_region")
     
-    #Guardo el grafico
-    fig.tight_layout()
-    fig.savefig("ventas_diarias.png", dpi=150, bbox_inches="tight", facecolor="white")
-    
-    #plt.close(fig)  # Cierra la figura para liberar memoria
-    
-    #Barras por sucursal, horizontales porque los nombres son largos
-    fig, ax = plt.subplots(figsize=(6, 3.8))
-    dias_suc.plot(kind="barh", color="#205080", edgecolor="white" , ax=ax)
-    ax.set_title("Dias de venta por Sucursal ")
-    ax.set_xlabel("Dias Registrados")
-    ax.set_ylabel("")
-    ax.set_xlim(0,60)
-    
     # ------------------------------------------------------------------
     # TODO 4: barras de días por sucursal
     #         - horizontales: `plot(kind="barh")`
@@ -150,6 +136,23 @@ def main():
     #         - guardar con guardar(fig, "barras_dias_sucursal")
     # ------------------------------------------------------------------
 
+    #Barras por sucursal, horizontales porque los nombres son largos
+    fig, ax = plt.subplots(figsize=(7, 4))
+    dias_suc.plot(kind="barh", color="#205080", edgecolor="white" , ax=ax)
+    ax.set_title("Dias de venta por Sucursal ")
+    ax.set_xlabel("Dias Registrados")
+    ax.set_ylabel("Sucursal")
+    ax.set_xlim(0,60)
+
+    # Etiquetas con los valores de cada barra
+    ax.bar_label(ax.containers[0], padding=3)
+
+    #Guardo el grafico
+    fig.tight_layout()
+    fig.savefig("figuras/barras_dias_sucursal.png", dpi=150, bbox_inches="tight", facecolor="white")
+            
+    #plt.close(fig)  # Cierra la figura para liberar memoria
+            
     # ------------------------------------------------------------------
     # TODO 5: volumen por región y por sucursal
     #         Pista: ventas.groupby("region")["ventas"].sum()
