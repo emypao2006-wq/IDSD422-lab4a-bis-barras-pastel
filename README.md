@@ -49,6 +49,29 @@ Los scripts leen `data/ventas_diarias.csv` y deben guardar los seis gráficos en
 6. **Pastel de sucursal:** generarlo con las 5 categorías y explicar por qué no permite comparar; proponer la alternativa.
 7. **Interpretación final:** 3–4 líneas con la respuesta a gerencia.
 
+
+## Desarrollo y evidencias de la práctica
+
+La práctica se desarrolló en Visual Studio Code utilizando Python
+(pandas y matplotlib) y R (ggplot2, dplyr y scales).
+
+Se completaron los nueve TODO de cada lenguaje, incluyendo las
+tablas de frecuencia, el análisis del volumen de ventas y la
+generación de los gráficos solicitados.
+
+En la carpeta `figuras/` se encuentran las doce gráficas
+correspondientes a ambos lenguajes. Las imágenes generadas en R
+se identifican mediante el prefijo `R_`.
+
+El archivo `informe.md` mantiene la estructura del reporte para
+gerencia proporcionada por el docente. El informe académico en
+PDF presenta los resultados siguiendo el formato utilizado en
+las prácticas anteriores de la asignatura.
+
+El historial de commits documenta el desarrollo progresivo
+de las actividades realizadas en Python y R.
+
+
 ## Cómo entregar
 
 1. Haz un **fork** de este repositorio a tu cuenta de GitHub.
