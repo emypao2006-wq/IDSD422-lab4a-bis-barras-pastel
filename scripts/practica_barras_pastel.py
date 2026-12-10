@@ -14,7 +14,7 @@
 
 from pathlib import Path
 
-import matplotlib
+import matplotlib 
 
 matplotlib.use("Agg")  # permite ejecutar sin pantalla
 
@@ -39,13 +39,96 @@ def main():
     # TODO 1: carga data/ventas_diarias.csv en `ventas`
     #         Pista: pd.read_csv("data/ventas_diarias.csv")
     # ------------------------------------------------------------------
+    ventas=pd.read_csv("data/ventas_diarias.csv")
 
+    print("Primeros registros")
+    print(ventas.head())
+
+    print("\n Dimensiones de los datos")
+    print(ventas.shape)
+
+    print("\n Tipos de datos")
+    print(ventas.dtypes)
+
+    print("\nTotal de registros:", len(ventas))
+    print("Número de sucursales:", ventas["sucursal"].nunique())
+    print("Número de regiones:", ventas["region"].nunique())
+
+    print("\n--- Días por sucursal ---")
+    print(ventas.groupby("sucursal")["fecha"].nunique())
+
+    assert len(ventas) == 280
+    assert ventas["sucursal"].nunique() == 5
+    assert (ventas.groupby("sucursal")["fecha"].nunique() == 56).all()
+
+    print("\nVerificación de datos correcta.")
     # ------------------------------------------------------------------
     # TODO 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
     #         Pista: value_counts() y value_counts(normalize=True)
     #         Verifica que las absolutas suman 280 y las relativas 1.0.
     # ------------------------------------------------------------------
 
+    #Frecuencias absolutas de región y sucursal
+    dias_region=ventas["region"].value_counts()
+    dias_suc=ventas["sucursal"].value_counts()
+
+    prop_region = ventas["region"].value_counts(normalize=True)
+    prop_suc = ventas["sucursal"].value_counts(normalize=True)
+
+    tabla_region = pd.DataFrame({
+        "Días": dias_region,
+        "Proporción": prop_region
+    })
+
+    tabla_suc = pd.DataFrame({
+        "Días": dias_suc,
+        "Proporción": prop_suc
+    })
+
+    print("\n Días por región")
+    print(tabla_region)
+
+    print("\n Días por sucursal")
+    print(tabla_suc)
+
+    print("\n--- Verificación de frecuencias ---")
+
+    print("Total absoluto por región:", dias_region.sum())
+    print("Total relativo por región:", prop_region.sum())
+
+    print("Total absoluto por sucursal:", dias_suc.sum())
+    print("Total relativo por sucursal:", prop_suc.sum())
+
+    assert dias_region.sum() == 280
+    assert dias_suc.sum() == 280
+    assert abs(prop_region.sum() - 1.0) < 0.000001
+    assert abs(prop_suc.sum() - 1.0) < 0.000001
+
+    print("Frecuencias verificadas correctamente.")
+
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    dias_region.plot(kind="bar", color="#EB6ED0", edgecolor="black", ax=ax)
+    ax.set_title("Dias de venta por region")
+    ax.set_xlabel("Región")
+    ax.set_ylabel("Días registrados")   
+    ax.set_ylim(0, 200)
+    ax.tick_params(axis="x", rotation=45)
+
+    #Guardo el grafico
+    fig.tight_layout()
+    fig.savefig("ventas_diarias.png", dpi=150, bbox_inches="tight", facecolor="white")
+
+    #plt.close(fig)  # Cierra la figura para liberar memoria
+
+    #Barras por sucursal, horizontales porque los nombres son largos
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    dias_suc.plot(kind="barh", color="#205080", edgecolor="white" , ax=ax)
+    ax.set_title("Dias de venta por Sucursal ")
+    ax.set_xlabel("Dias Registrados")
+    ax.set_ylabel("")
+    ax.set_xlim(0,60)
+
+    
     # ------------------------------------------------------------------
     # TODO 3: barras de días por región
     #         - `plot(kind="bar")`
@@ -68,6 +151,12 @@ def main():
     #         Calcula también la venta media por día (volumen / días).
     # ------------------------------------------------------------------
 
+    fig, ax = plt.subplots(figsize=(5,4))
+    dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
+                     counterclock= False, color= ["#0000FF", "#00F0F0" ], ax= ax)
+
+    ax.set_title("Proporcion de días por region")
+    ax.set_ylabel("")
     # ------------------------------------------------------------------
     # TODO 6: barras de volumen
     #         - por región: barras verticales, eje Y "Ventas (USD)",
