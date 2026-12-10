@@ -160,13 +160,46 @@ def main():
     #         Calcula también la venta media por día (volumen / días).
     # ------------------------------------------------------------------
 
-    fig, ax = plt.subplots(figsize=(5,4))
-    dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
-                     counterclock= False, color= ["#0000FF", "#00F0F0" ], ax= ax)
+    # Volumen de ventas por región y sucursal
+    volumen_region = ventas.groupby("region")["ventas"].sum()
+    volumen_suc = ventas.groupby("sucursal")["ventas"].sum()
 
-    ax.set_title("Proporcion de días por region")
-    ax.set_ylabel("")
-    # ------------------------------------------------------------------
+    # Proporción del volumen de ventas
+    prop_volumen_region = volumen_region / volumen_region.sum()
+    prop_volumen_suc = volumen_suc / volumen_suc.sum()
+
+    # Venta media por día registrado
+    media_region = volumen_region / dias_region
+    media_suc = volumen_suc / dias_suc
+
+    print("\n Volumen de ventas por región")
+    print(volumen_region)
+
+    print("\n Volumen de ventas por sucursal")
+    print(volumen_suc)
+
+    # Tabla comparativa de días y volumen
+    tabla_comparativa = pd.DataFrame({
+        "Días": dias_region,
+        "% Días": prop_region * 100,
+        "Ventas (USD)": volumen_region,
+        "% Volumen": prop_volumen_region * 100,
+        "Venta media por día": media_region
+    })
+
+    print("\n Comparación de días y volumen")
+    print(tabla_comparativa.round(2).to_string())
+
+    # Venta media por sucursal
+    print("\n Venta media por sucursal")
+    print(media_suc.round(2))
+
+    # Verificación del volumen
+    assert volumen_region.sum() == ventas["ventas"].sum()
+    assert volumen_suc.sum() == ventas["ventas"].sum()
+
+    print("\nVolumen de ventas verificado correctamente.")
+
     # TODO 6: barras de volumen
     #         - por región: barras verticales, eje Y "Ventas (USD)",
     #           escala desde cero y separador de miles.
@@ -174,7 +207,13 @@ def main():
     #           eje X "Ventas (USD)".
     #         - guardar "barras_volumen_region" y "barras_volumen_sucursal".
     # ------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(5,4))
+    dias_region.plot(kind="pie", autopct="%.1f%%", startangle = 90,
+                     counterclock= False, color= ["#0000FF", "#00F0F0" ], ax= ax)
 
+    ax.set_title("Proporcion de días por region")
+    ax.set_ylabel("")
+    # ------------------------------------------------------------------
     # ------------------------------------------------------------------
     # TODO 7: pastel de región (2 categorías)
     #         - `plot(kind="pie", autopct="%.1f%%", startangle=90)`
